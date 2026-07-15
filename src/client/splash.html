@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="splash.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>KAIJUNK</title>
+  </head>
+  <body class="app">
+    <div class="vignette"></div>
+
+    <div class="stage">
+      <div class="bloodmoon"></div>
+      <span class="cloud cl1"></span>
+      <span class="cloud cl2"></span>
+      <div class="fireglow"></div>
+      <img class="beast rank-back b-a" src="../assets/kaiju/medusa/Idle1.png" alt="" />
+      <img class="beast rank-back b-b" src="../assets/kaiju/small_dragon/Idle1.png" alt="" />
+      <img class="beast rank-mid b-c" src="../assets/kaiju/demon/Idle1.png" alt="" />
+      <img class="beast rank-mid b-d" src="../assets/kaiju/lizard/Idle1.png" alt="" />
+      <img id="beast" class="beast rank-front" src="../assets/kaiju/ancient/Idle1.png" alt="beast" />
+      <div class="skyline"></div>
+      <span class="win" style="left: 7%; bottom: 20%"></span>
+      <span class="win" style="left: 9.5%; bottom: 14%; animation-delay: 0.7s"></span>
+      <span class="win" style="left: 20%; bottom: 23%; animation-delay: 1.3s"></span>
+      <span class="win" style="left: 45.5%; bottom: 10%; animation-delay: 0.4s"></span>
+      <span class="win" style="left: 58.5%; bottom: 18%; animation-delay: 1.8s"></span>
+      <span class="win" style="left: 72%; bottom: 21%; animation-delay: 0.9s"></span>
+      <span class="win" style="left: 89.5%; bottom: 12%; animation-delay: 1.5s"></span>
+      <span class="ember e1"></span>
+      <span class="ember e2"></span>
+      <span class="ember e3"></span>
+      <span class="ember e4"></span>
+      <span class="ember e5"></span>
+      <div class="flash"></div>
+    </div>
+
+    <div class="content">
+      <h1 class="title">KAIJUNK</h1>
+      <p class="boss-name" id="boss-name">SOMETHING RISES…</p>
+      <p class="tagline" id="tagline">terrorizes Emberfall tonight.</p>
+
+      <div class="hpwrap">
+        <div class="hpbar"><div class="hpfill" id="hp-fill"></div></div>
+        <span class="hplabel" id="hp-label">— HP</span>
+      </div>
+
+      <div class="stats">
+        <div class="chip"><span class="chip-num" id="stat-night">–</span><span class="chip-label">NIGHT</span></div>
+        <div class="chip chip-mid"><span class="chip-num" id="stat-dawn">–:–</span><span class="chip-label">DAWN IN</span></div>
+        <div class="chip"><span class="chip-num" id="stat-hexes">–</span><span class="chip-label">HEXES CAST</span></div>
+      </div>
+
+      <button class="cta" id="start-button">JOIN THE HUNT</button>
+      <div class="hint" id="status">Summon · Vote · Banish — together</div>
+      <div class="cycle">I · the Emberfall Cycle — dusk falls, the sky births monsters</div>
+    </div>
+    <script type="module" src="splash.ts" defer></script>
+  </body>
+</html>

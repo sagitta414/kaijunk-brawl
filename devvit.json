@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "kaijunk-brawl",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "New KAIJUNK arena",
+        "description": "Unleash a monster brawl in this subreddit",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "KAIJUNK: test the beast's ear",
+        "description": "Self-test comment combat on this arena",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/test-comment"
+      },
+      {
+        "label": "KAIJUNK: re-tune the beast (heal to new HP)",
+        "description": "Apply the current HP balance to the beast you're fighting now",
+        "location": "post",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/retune"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onCommentSubmit": "/internal/triggers/on-comment"
+  },
+  "permissions": {
+    "realtime": true
+  },
+  "scheduler": {
+    "tasks": {
+      "weekly-arena": {
+        "endpoint": "/internal/cron/weekly-arena",
+        "cron": "0 16 * * 5"
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dev": {
+    "subreddit": "kaijunk_brawl_dev"
+  }
+}

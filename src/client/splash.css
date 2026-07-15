@@ -1,0 +1,384 @@
+@font-face {
+  font-family: 'New Rocker';
+  src: url('../assets/fonts/NewRocker-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Metamorphous';
+  src: url('../assets/fonts/Metamorphous-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  /* key-art cover: illustration behind everything, with a bottom scrim so the
+     title / HP bar / CTA stay legible over it. Position tweakable via the % below. */
+  background:
+    linear-gradient(to bottom,
+      rgba(8, 6, 15, 0) 34%,
+      rgba(8, 6, 15, 0.32) 50%,
+      rgba(8, 6, 15, 0.84) 72%,
+      rgba(8, 6, 15, 0.97) 100%),
+    url('../assets/splashscreen.webp') center 12% / cover no-repeat,
+    #08060f;
+}
+
+/* the illustration replaces the hand-built scene — hide the CSS-drawn elements.
+   (Delete this rule + the background image above to restore the original splash.) */
+.bloodmoon,
+.cloud,
+.fireglow,
+.beast,
+.skyline,
+.win,
+.ember,
+.flash {
+  display: none;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ---------- the horde stage ---------- */
+.stage {
+  position: relative;
+  flex: 1 1 38%;
+  min-height: 150px;
+  width: 100%;
+}
+
+/* THE BLOOD MOON — the beast rises silhouetted against it, same as in-game */
+.bloodmoon {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  transform: translateX(-50%);
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  z-index: 1;
+  background: radial-gradient(circle at 42% 36%, #eab088, #d98a5f 55%, #b0603a 100%);
+  box-shadow:
+    0 0 60px 22px rgba(180, 60, 45, 0.35),
+    0 0 130px 64px rgba(140, 30, 40, 0.16),
+    inset -16px -12px 44px rgba(110, 38, 28, 0.6);
+}
+.bloodmoon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(160, 80, 50, 0.55) 0 9%, transparent 11%),
+    radial-gradient(circle at 62% 20%, rgba(160, 80, 50, 0.5) 0 6%, transparent 8%),
+    radial-gradient(circle at 70% 60%, rgba(160, 80, 50, 0.55) 0 11%, transparent 13%),
+    radial-gradient(circle at 38% 66%, rgba(160, 80, 50, 0.5) 0 7%, transparent 9%);
+}
+
+/* dark clouds slowly crossing the moon */
+.cloud {
+  position: absolute;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(9, 6, 18, 0.8);
+  filter: blur(7px);
+  z-index: 1;
+  animation: drift linear infinite;
+}
+.cl1 { width: 230px; top: 14%; animation-duration: 36s; }
+.cl2 { width: 170px; top: 30%; animation-duration: 48s; animation-delay: -22s; }
+@keyframes drift {
+  from { left: -35%; }
+  to { left: 110%; }
+}
+
+/* distant lightning — a rare double-flash over the ruins */
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: rgba(188, 208, 255, 1);
+  opacity: 0;
+  animation: skyflash 12s linear infinite;
+}
+@keyframes skyflash {
+  0%, 85.4%, 87.2%, 88.4%, 100% { opacity: 0; }
+  86% { opacity: 0.15; }
+  86.8% { opacity: 0.03; }
+  87.8% { opacity: 0.11; }
+}
+
+.fireglow {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  width: 70%;
+  height: 60%;
+  background: radial-gradient(circle at 50% 90%, rgba(255, 110, 40, 0.5), rgba(255, 60, 30, 0.14) 55%, transparent 75%);
+  filter: blur(4px);
+}
+.beast {
+  position: absolute;
+  bottom: 12%;
+  image-rendering: pixelated;
+  transform-origin: bottom center;
+  animation: loom 3s ease-in-out infinite;
+}
+.rank-front {
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  height: 88%;
+  max-height: 230px;
+  z-index: 4;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px rgba(255, 90, 40, 0.45));
+}
+.rank-mid {
+  height: 58%;
+  z-index: 3;
+  filter: brightness(0.7) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+}
+.rank-back {
+  height: 42%;
+  z-index: 2;
+  opacity: 0.85;
+  filter: brightness(0.42) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+}
+.b-a { left: 6%; animation-delay: 0.6s; }
+.b-b { left: 80%; animation-delay: 1.1s; }
+.b-c { left: 13%; animation-delay: 0.3s; }
+.b-d { left: 68%; animation-delay: 0.9s; }
+@keyframes loom {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.02); }
+}
+
+.skyline {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 34%;
+  z-index: 1;
+  background: #05040c;
+  clip-path: polygon(
+    0% 100%, 0% 55%, 6% 55%, 6% 30%, 12% 30%, 12% 60%, 18% 60%, 18% 20%,
+    24% 20%, 24% 50%, 31% 50%, 31% 38%, 37% 38%, 37% 68%, 44% 68%, 44% 25%,
+    50% 25%, 50% 58%, 57% 58%, 57% 33%, 63% 33%, 63% 62%, 70% 62%, 70% 28%,
+    76% 28%, 76% 52%, 82% 52%, 82% 40%, 88% 40%, 88% 64%, 94% 64%, 94% 44%,
+    100% 44%, 100% 100%
+  );
+  box-shadow: 0 -1px 0 rgba(255, 120, 60, 0.3);
+}
+
+/* firelit windows flickering in the ruins */
+.win {
+  position: absolute;
+  width: 4px;
+  height: 5px;
+  background: #ff9a3c;
+  box-shadow: 0 0 6px 1px rgba(255, 150, 60, 0.8);
+  z-index: 1;
+  animation: winflick 2.6s ease-in-out infinite;
+}
+@keyframes winflick {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.35; }
+  60% { opacity: 0.9; }
+  72% { opacity: 0.5; }
+}
+
+.ember {
+  position: absolute;
+  bottom: 10%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffb04c;
+  box-shadow: 0 0 8px 2px rgba(255, 150, 60, 0.7);
+  z-index: 5;
+  animation: rise 3.4s ease-in infinite;
+  opacity: 0;
+}
+.e1 { left: 26%; animation-delay: 0s; }
+.e2 { left: 44%; animation-delay: 0.8s; }
+.e3 { left: 58%; animation-delay: 1.6s; }
+.e4 { left: 70%; animation-delay: 2.3s; }
+.e5 { left: 36%; animation-delay: 1.2s; }
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-140px) translateX(12px); opacity: 0; }
+}
+
+/* ---------- content ---------- */
+.content {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  padding: 6px 16px 16px;
+}
+
+.title {
+  font-family: 'Metamorphous', 'Trebuchet MS', serif;
+  font-size: 54px;
+  letter-spacing: 3px;
+  color: #b6f24a;
+  line-height: 1;
+  text-shadow:
+    0 0 24px rgba(140, 230, 60, 0.65),
+    3px 3px 0 #06110a,
+    -1px -1px 0 #06110a;
+}
+.boss-name {
+  font-family: 'Metamorphous', 'Trebuchet MS', serif;
+  font-size: 19px;
+  letter-spacing: 1.5px;
+  color: #f3ead9;
+  line-height: 1.1;
+  text-shadow: 0 0 14px rgba(190, 40, 55, 0.75), 0 2px 0 #140208;
+}
+.tagline {
+  font-size: 12px;
+  color: #cfc4ea;
+  font-weight: 600;
+  margin-top: -3px;
+}
+
+/* live boss HP — the post is a raid status card */
+.hpwrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hpbar {
+  width: 210px;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(8, 5, 16, 0.85);
+  border: 1px solid rgba(160, 120, 255, 0.3);
+  overflow: hidden;
+}
+.hpfill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4ae2a8, #2aa877);
+  box-shadow: 0 0 10px rgba(60, 220, 160, 0.6);
+  transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hplabel {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #b9aede;
+}
+
+/* live stats — the "real game" social proof row */
+.stats {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 86px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(16, 10, 30, 0.75);
+  border: 1px solid rgba(160, 120, 255, 0.28);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+.chip-mid {
+  border-color: rgba(255, 150, 60, 0.4);
+}
+.chip-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffd76a;
+  line-height: 1.1;
+}
+.chip-num.urgent {
+  color: #f43f5e;
+  animation: urgentpulse 1s ease-in-out infinite;
+}
+@keyframes urgentpulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.chip-label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #8b80b0;
+}
+
+.cta {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #90f14c, #4cae1d);
+  color: #0a1704;
+  border: none;
+  padding: 13px 44px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow:
+    0 0 26px rgba(140, 230, 70, 0.45),
+    0 5px 0 #2c6a10,
+    0 10px 18px rgba(0, 0, 0, 0.5);
+  animation: pulse 2s ease-in-out infinite;
+  transition: transform 0.1s ease;
+}
+.cta:hover { transform: scale(1.05); animation-play-state: paused; }
+.cta:active { transform: translateY(3px) scale(0.98); box-shadow: 0 0 26px rgba(140, 230, 70, 0.45), 0 2px 0 #2c6a10, 0 6px 10px rgba(0, 0, 0, 0.5); }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.hint {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #9186b6;
+  font-weight: 600;
+  transition: opacity 0.4s ease;
+  min-height: 14px;
+}
+.cycle {
+  margin-top: 4px;
+  font-family: 'Metamorphous', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #5a5175;
+  opacity: 0.8;
+}
